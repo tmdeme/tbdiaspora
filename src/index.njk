@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+bodyClass: home
+permalink: /
+---
+<section class="intro">
+  <h1>{{ settings.tagline }}</h1>
+  <p>{{ settings.intro }}</p>
+</section>
+
+<section class="sheet" aria-label="Covers of the thirteen interviews">
+  {%- for item in collections.archive %}
+  <a class="frame{% if not item.data.cover %} plate{% endif %}" href="{{ item.url }}" style="--r: {{ item.data.cover | ratio }}" aria-label="{{ item.data.number }}, {{ item.data.name }}">
+    {%- if item.data.cover %}
+    <img src="{{ item.data.cover }}" alt="" {% if loop.index > 8 %}loading="lazy" {% endif %}decoding="async">
+    <span class="tag" aria-hidden="true">{{ item.data.number }}</span>
+    {%- else %}
+    <span class="big" aria-hidden="true">{{ item.data.number }}</span>
+    {%- endif %}
+  </a>
+  {%- endfor %}
+</section>
+
+<section id="index" class="index" aria-labelledby="index-h">
+  <h2 id="index-h">The interviews</h2>
+  <ol class="entries">
+    {%- for item in collections.archive %}
+    <li>
+      <a href="{{ item.url }}">
+        <span class="num">{{ item.data.number }}</span>
+        <span class="who">{{ item.data.name }}</span>
+        <span class="what">{{ item.data.title }}</span>
+        <time datetime="{{ item.date | isoDate }}">{{ item.date | monthYear }}</time>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+{%- if collections.writing.length %}
+<section class="index also" aria-labelledby="also-h">
+  <h2 id="also-h">Also in the archive</h2>
+  <ol class="entries">
+    {%- for w in collections.writing %}
+    <li>
+      <a href="{{ w.url }}">
+        <span class="num word">{{ w.data.series or "Essay" }}</span>
+        <span class="who">{{ w.data.title }}</span>
+        <span class="what">By {{ w.data.author }}</span>
+        <time datetime="{{ w.date | isoDate }}">{{ w.date | monthYear }}</time>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}

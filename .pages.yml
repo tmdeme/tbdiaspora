@@ -1,0 +1,166 @@
+# Pages CMS configuration for The Black Diaspora (https://app.pagescms.org)
+# Every save here becomes a commit on GitHub, and the site rebuilds itself in about a minute.
+
+media:
+  input: src/assets/images
+  output: /assets/images
+  categories: [image]
+
+content:
+  - name: interviews
+    label: Interviews
+    type: collection
+    path: src/interviews
+    format: yaml-frontmatter
+    exclude: ["interviews.11tydata.js"]
+    filename:
+      template: "{number}-{name}.md"
+      field: create
+    view:
+      fields: [number, name, date]
+      primary: name
+      sort: [number, date]
+      default:
+        sort: number
+        order: asc
+    fields:
+      - name: number
+        label: Number
+        type: string
+        required: true
+        description: Three digits, such as 014. Sets the order on the front page.
+        pattern:
+          regex: "^[0-9]{3}$"
+          message: "Use three digits, such as 014"
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: title
+        label: Subtitle
+        type: string
+        required: true
+        description: The themes of the conversation, shown under the name.
+      - name: date
+        label: First published
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: standfirst
+        label: Opening quote
+        type: text
+        description: Optional. A line from the interview, shown in large italics above the text.
+      - name: cover
+        label: Cover artwork
+        type: image
+        description: Optional. Without it, the front page shows a dark plate with the number.
+        options:
+          path: src/assets/images/interviews
+      - name: cover_alt
+        label: Cover description
+        type: text
+        description: What the artwork shows, for people using screen readers.
+      - name: credits
+        label: Credits
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: Role
+            type: string
+          - name: name
+            label: Name
+            type: string
+      - name: body
+        label: Interview
+        type: rich-text
+        description: Questions are the paragraphs set in bold.
+        options:
+          format: markdown
+          path: src/assets/images/interviews
+
+  - name: writing
+    label: Other writing
+    type: collection
+    path: src/writing
+    format: yaml-frontmatter
+    exclude: ["writing.11tydata.js"]
+    view:
+      fields: [title, author, date]
+      primary: title
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: author
+        label: Author
+        type: string
+      - name: series
+        label: Series
+        type: string
+      - name: date
+        label: First published
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: cover
+        label: Cover artwork
+        type: image
+      - name: cover_alt
+        label: Cover description
+        type: text
+      - name: credits
+        label: Credits
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: Role
+            type: string
+          - name: name
+            label: Name
+            type: string
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          format: markdown
+
+  - name: about
+    label: About page
+    type: file
+    path: src/about.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          format: markdown
+
+  - name: settings
+    label: Front page and site settings
+    type: file
+    path: src/_data/settings.json
+    format: json
+    fields:
+      - name: tagline
+        label: Headline on the front page
+        type: string
+      - name: intro
+        label: Introduction on the front page
+        type: text
+      - name: description
+        label: Description for search engines
+        type: text
+      - name: url
+        label: Site address
+        type: string
+      - name: instagram
+        label: Instagram link
+        type: string

@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+bodyClass: interview essay
+---
+<article class="piece">
+  <header class="lede">
+    <p class="num series" aria-hidden="true">{{ series or "Essay" }}</p>
+    <div class="lede-text">
+      <h1>{{ title }}</h1>
+      <p class="subtitle">By {{ author }}</p>
+      <p class="meta">
+        <time datetime="{{ page.date | isoDate }}">{{ page.date | monthYear }}</time>
+        {%- for c in credits %}
+        <span>{{ c.role }}: {{ c.name }}</span>
+        {%- endfor %}
+      </p>
+    </div>
+  </header>
+  {%- if cover %}
+  <figure class="cover dark"><img src="{{ cover }}" alt="{{ cover_alt }}"></figure>
+  {%- endif %}
+  <div class="text">
+    {{ content | safe }}
+  </div>
+  <nav class="pager" aria-label="More">
+    <span></span>
+    <a class="next" href="/#index"><span class="dir">Back to</span><span class="pname">All interviews</span></a>
+  </nav>
+</article>

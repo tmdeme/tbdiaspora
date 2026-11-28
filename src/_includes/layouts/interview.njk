@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+bodyClass: interview
+---
+{%- set prev = collections.archive | getPreviousCollectionItem(page) %}
+{%- set next = collections.archive | getNextCollectionItem(page) %}
+<article class="piece">
+  <header class="lede">
+    <p class="num" aria-hidden="true">{{ number }}</p>
+    <div class="lede-text">
+      <h1><span class="visually-hidden">Interview {{ number }}: </span>{{ name }}</h1>
+      <p class="subtitle">{{ title }}</p>
+      <p class="meta">
+        <time datetime="{{ page.date | isoDate }}">{{ page.date | monthYear }}</time>
+        {%- for c in credits %}
+        <span>{{ c.role }}: {{ c.name }}</span>
+        {%- endfor %}
+      </p>
+    </div>
+  </header>
+  {%- if cover %}
+  <figure class="cover"><img src="{{ cover }}" alt="{{ cover_alt }}"></figure>
+  {%- else %}
+  <div class="rule" aria-hidden="true"></div>
+  {%- endif %}
+  <div class="text">
+    {%- if standfirst %}
+    <blockquote class="standfirst"><p>{{ standfirst }}</p></blockquote>
+    {%- endif %}
+    {{ content | questions | safe }}
+  </div>
+  <nav class="pager" aria-label="More interviews">
+    {%- if prev %}
+    <a class="prev" href="{{ prev.url }}"><span class="dir">Previous</span><span class="pn">{{ prev.data.number }}</span><span class="pname">{{ prev.data.name }}</span></a>
+    {%- else %}<span></span>{%- endif %}
+    {%- if next %}
+    <a class="next" href="{{ next.url }}"><span class="dir">Next</span><span class="pn">{{ next.data.number }}</span><span class="pname">{{ next.data.name }}</span></a>
+    {%- else %}
+    <a class="next" href="/#index"><span class="dir">Back to</span><span class="pname">All interviews</span></a>
+    {%- endif %}
+  </nav>
+</article>

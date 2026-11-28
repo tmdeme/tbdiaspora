@@ -1,0 +1,122 @@
+/* VOICE   occasion, hushed: a literary archive where Olivia Brown's artwork carries the colour and the frame stays quiet and exact
+   IDEA    an archive of numbered recordings: catalogue numbers 001 to 013 like tape labels, and a contact sheet of the covers
+   PICTURE home: the thirteen covers as one justified contact sheet, edge to edge; interview: the cover artwork on a full-width grey field
+   COLOUR  white paper, near-black ink, the olive of the old TBD lettering as the only accent; night: warm black, paper-white ink, light olive
+   TYPE    Archivo condensed 800 for numerals and names, Archivo for questions and labels, Newsreader for reading
+   LAYOUT  laptop: tagline and intro across the top, contact sheet, then the index with numerals hanging in a left column; phone: stacked */
+
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-ext-opsz-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-ext-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0e);--ink:light-dark(#141413,#ecebe6);--muted:light-dark(#5d5c56,#a6a59e);--rule:light-dark(#dcdbd5,#2e2e2b);--field:light-dark(#eeeeeb,#1a1a18);--olive:light-dark(#6c681b,#cbc56d);--plate:light-dark(#1c1c1a,#22221f);--plate-ink:#cbc56d;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif;--gutter:max(5vw,16px);--hang:8.25rem;--measure:40rem;--col:calc(var(--hang) + 24px + var(--measure));--centre:max(var(--gutter),(100% - var(--col)) / 2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--serif);overflow-x:clip;font-optical-sizing:auto}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px}
+.skip:focus{left:var(--gutter);z-index:9;background:var(--bg);padding:8px 12px;font:600 16px/1 var(--sans)}
+
+/* header */
+header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:14px var(--gutter);border-bottom:1px solid var(--rule)}
+.mark{font:800 25px/1 var(--sans);font-stretch:66%;letter-spacing:.01em;color:var(--olive);text-decoration:none;padding:10px 0}
+header.site nav{display:flex;flex-wrap:wrap;gap:4px 22px;font:500 16px/1 var(--sans)}
+header.site nav a{text-decoration:none;padding:14px 0}
+header.site nav a:hover{text-decoration:underline}
+
+/* home: tagline and intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px 56px;align-items:end;padding:clamp(28px,5vw,64px) var(--gutter) clamp(22px,3vw,36px)}
+.intro h1{margin:0;font:800 clamp(40px,6vw,76px)/.98 var(--sans);font-stretch:70%;letter-spacing:-.01em;text-wrap:balance}
+.intro p{margin:0;font-size:19px;line-height:1.55;max-width:33em}
+
+/* home: contact sheet of the covers */
+.sheet{--h:clamp(118px,16.5vw,236px);display:flex;flex-wrap:wrap;gap:6px;padding:0 var(--gutter)}
+.frame{position:relative;flex-grow:calc(var(--r) * 100);flex-basis:calc(var(--r) * var(--h));max-width:calc(var(--r) * var(--h) * 1.6);aspect-ratio:var(--r);overflow:hidden;background:var(--field);text-decoration:none}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.frame:hover img,.frame:focus-visible img{transform:scale(1.035)}
+.frame .tag{position:absolute;left:0;bottom:0;padding:5px 8px 4px;background:var(--ink);color:var(--bg);font:700 13px/1 var(--sans);font-stretch:85%;letter-spacing:.03em}
+.frame.plate{display:grid;place-items:center;background:var(--plate);container-type:inline-size;aspect-ratio:auto;flex-grow:1000;max-width:none;min-height:var(--h)}
+.plate .big{font:800 50cqw/1 var(--sans);font-stretch:62%;color:var(--plate-ink)}
+.plate:hover .big{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+
+/* index lists */
+.index{padding:clamp(40px,5.5vw,80px) var(--gutter) 8px}
+.index h2{margin:0 0 14px;font:600 16px/1.2 var(--sans);color:var(--muted)}
+.entries{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.entries li{border-bottom:1px solid var(--rule)}
+.entries a{display:grid;grid-template-columns:var(--hang) minmax(0,1fr) auto;grid-template-areas:"num who when" "num what what";gap:4px 24px;align-items:baseline;padding:18px 0 20px;text-decoration:none}
+.entries .num{grid-area:num;font:800 clamp(42px,4.6vw,62px)/.86 var(--sans);font-stretch:62%;color:var(--olive);font-variant-numeric:tabular-nums}
+.entries .num.word{font-size:20px;line-height:1.2;font-stretch:80%}
+.entries .who{grid-area:who;font:700 clamp(22px,2.3vw,29px)/1.15 var(--sans);font-stretch:84%}
+.entries .what{grid-area:what;font-size:18px;line-height:1.45;max-width:44em}
+.entries time{grid-area:when;font:500 14px/1.2 var(--sans);color:var(--muted);white-space:nowrap}
+.entries a:hover .who{text-decoration:underline;text-decoration-thickness:2px}
+.also{padding-bottom:clamp(24px,4vw,48px)}
+
+/* interview: lede */
+.lede{display:grid;grid-template-columns:var(--hang) minmax(0,1fr);gap:0 24px;padding:clamp(32px,5vw,68px) var(--centre) clamp(26px,3.4vw,44px)}
+.lede .num{margin:0;font:800 clamp(60px,6.8vw,96px)/.8 var(--sans);font-stretch:62%;color:var(--olive)}
+.lede .num.series{font-size:20px;line-height:1.2;font-stretch:80%;padding-top:10px}
+.lede h1{margin:0 0 12px;font:800 clamp(36px,5vw,56px)/1.02 var(--sans);font-stretch:78%;letter-spacing:-.01em;text-wrap:balance}
+.lede .subtitle{margin:0 0 16px;font-size:clamp(20px,2.1vw,25px);line-height:1.3;text-wrap:balance}
+.lede .meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;font:500 14px/1.5 var(--sans);color:var(--muted)}
+
+/* interview: cover */
+.cover{margin:0;display:grid;place-items:center;background:var(--field);padding:clamp(16px,4vw,56px) var(--gutter)}
+.cover img{width:auto;max-height:min(80vh,1080px)}
+.cover.dark{background:#0c0c0b}
+
+/* interview: text */
+.text{display:grid;grid-template-columns:var(--hang) minmax(0,1fr);column-gap:24px;padding:clamp(34px,5vw,64px) var(--centre) 0}
+.rule{height:2px;background:var(--ink);margin:0 var(--centre)}
+.text>*{grid-column:2}
+.text p{margin:0 0 1.05em;font-size:19px;line-height:1.62}
+.text p.q{margin:1.75em 0 .6em;font:640 17px/1.45 var(--sans);font-stretch:96%}
+.text p.q strong{font-weight:inherit}
+.text>p.q:first-child{margin-top:0}
+.text p:has(>img){grid-column:1/-1;margin:2.2em 0;display:grid;place-items:center;background:var(--field);padding:clamp(14px,3vw,40px)}
+.text p>img{max-height:80vh;width:auto}
+.text a{text-decoration-thickness:1px}
+.standfirst{margin:0 0 2.2em;padding:0}
+.standfirst p{margin:0;font-style:italic;font-size:clamp(23px,2.5vw,29px);line-height:1.36;color:var(--olive);text-wrap:pretty}
+.prose p:last-child{font:700 17px/1.4 var(--sans)}
+
+/* pager */
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:clamp(44px,6vw,84px) var(--centre) 0;border-top:2px solid var(--ink)}
+.pager a{display:grid;align-content:start;gap:4px;padding:16px 0 8px;text-decoration:none}
+.pager .next{justify-items:end;text-align:right}
+.pager .dir{font:500 14px/1.2 var(--sans);color:var(--muted)}
+.pager .pn{font:800 44px/.9 var(--sans);font-stretch:62%;color:var(--olive)}
+.pager .pname{font:700 20px/1.2 var(--sans);font-stretch:84%}
+.pager a:hover .pname{text-decoration:underline}
+
+/* footer */
+footer.site{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:clamp(48px,6vw,88px);padding:22px var(--gutter) 36px;border-top:1px solid var(--rule);font:500 14px/1.5 var(--sans);color:var(--muted)}
+footer.site p{margin:0}
+footer.site a{color:var(--ink);display:inline-block;padding:6px 0}
+
+@media (max-width:760px){
+  .intro{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  :root{--hang:3.4rem}
+  .entries a{grid-template-areas:"num who" "num what" "num when";grid-template-columns:var(--hang) minmax(0,1fr);gap:3px 14px}
+  .entries .num{font-size:38px}
+  .entries .num.word{font-size:15px}
+  .entries time{margin-top:6px}
+  .lede{grid-template-columns:minmax(0,1fr)}
+  .lede .num{font-size:64px;margin-bottom:14px}
+  .text{grid-template-columns:minmax(0,1fr)}
+  .text>*{grid-column:1}
+  .text p{font-size:18px}
+  .pager .pn{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.frame img{transition:none}}

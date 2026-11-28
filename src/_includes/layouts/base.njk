@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageName = name or (title if page.url != "/" else "") %}
+<title>{% if pageName %}{{ pageName }} · {% endif %}The Black Diaspora</title>
+<meta name="description" content="{{ (title + ', an interview with ' + name) if name else settings.description }}">
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:site_name" content="The Black Diaspora">
+<meta property="og:title" content="{{ pageName or 'The Black Diaspora' }}">
+<meta property="og:url" content="{{ settings.url }}{{ page.url }}">
+{%- if cover %}
+<meta property="og:image" content="{{ settings.url }}{{ cover }}">
+{%- endif %}
+</head>
+<body class="{{ bodyClass }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="mark" href="/">The Black Diaspora</a>
+  <nav aria-label="Main">
+    <a href="/#index">Interviews</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="site">
+  <p>The Black Diaspora, 2018 to 2020. Interviews by Thierno Deme. Illustrations by Olivia Brown.</p>
+  <p><a href="{{ settings.instagram }}">Instagram</a></p>
+</footer>
+</body>
+</html>
