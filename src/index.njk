@@ -20,6 +20,64 @@ permalink: /
   </a>
   {%- endfor %}
 </section>
+<script>
+{
+  /* Lay the covers out in full-width rows of similar height */
+  const sheet = document.querySelector(".sheet");
+  if (sheet && "ResizeObserver" in window) {
+    const frames = [...sheet.querySelectorAll(".frame")];
+    const ratios = frames.map((f) => parseFloat(f.style.getPropertyValue("--r")) || 1);
+    const gap = 6;
+    const split = (k) => {
+      const n = ratios.length;
+      const pre = [0];
+      ratios.forEach((r) => pre.push(pre[pre.length - 1] + r));
+      const target = pre[n] / k;
+      const cost = Array.from({ length: n + 1 }, () => new Array(k + 1).fill(Infinity));
+      const from = Array.from({ length: n + 1 }, () => new Array(k + 1).fill(0));
+      cost[0][0] = 0;
+      for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= Math.min(i, k); j++) {
+          for (let p = j - 1; p < i; p++) {
+            const c = cost[p][j - 1] + (pre[i] - pre[p] - target) ** 2;
+            if (c < cost[i][j]) { cost[i][j] = c; from[i][j] = p; }
+          }
+        }
+      }
+      const rows = [];
+      for (let i = n, j = k; j > 0; j--) { const p = from[i][j]; rows.unshift([p, i]); i = p; }
+      return rows;
+    };
+    let lastWidth = 0;
+    const layout = () => {
+      const cs = getComputedStyle(sheet);
+      const width = sheet.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!width || Math.abs(width - lastWidth) < 1) return;
+      lastWidth = width;
+      const targetH = Math.min(236, Math.max(118, window.innerWidth * 0.165));
+      const total = ratios.reduce((a, b) => a + b, 0);
+      const k = Math.max(1, Math.min(ratios.length, Math.round((total * targetH) / width)));
+      for (const [a, b] of split(k)) {
+        let sum = 0;
+        for (let i = a; i < b; i++) sum += ratios[i];
+        const h = (width - gap * (b - a - 1)) / sum;
+        for (let i = a; i < b; i++) {
+          const st = frames[i].style;
+          st.flex = i === b - 1 ? "1 0 auto" : "0 0 auto";
+          st.width = Math.floor(ratios[i] * h) + "px";
+          st.height = Math.floor(h) + "px";
+          st.maxWidth = "none";
+          st.minHeight = "0";
+          st.aspectRatio = "auto";
+        }
+      }
+    };
+    const sheetObserver = new ResizeObserver(() => requestAnimationFrame(layout));
+    sheetObserver.observe(sheet);
+    layout();
+  }
+}
+</script>
 
 <section id="index" class="index" aria-labelledby="index-h">
   <h2 id="index-h">The interviews</h2>

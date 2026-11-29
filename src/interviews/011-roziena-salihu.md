@@ -3,6 +3,8 @@ number: "011"
 name: "Roziena Salihu"
 title: "Upbringing and coming to terms with identity"
 date: 2020-03-04
+cover: /assets/images/interviews/011-roziena-salihu.jpg
+cover_alt: "Photograph of Roziena Salihu with curly hair, looking upward, with yellow frames and the text “The Black Diaspora” and “#011: Roziena Salihu”."
 credits:
   - role: "Interview"
     name: "Thierno Deme"

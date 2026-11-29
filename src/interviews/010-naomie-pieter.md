@@ -3,9 +3,13 @@ number: "010"
 name: "Naomie Pieter"
 title: "Upbringing, activism and the history of black dances"
 date: 2019-12-01
+cover: /assets/images/interviews/010-naomie-pieter.jpg
+cover_alt: "Close-up photograph of Naomie Pieter, half in shadow, chin resting on one hand, with yellow frames and the text “The Black Diaspora” and “#010: Naomie Pieter”."
 credits:
   - role: "Interview"
     name: "Thierno Deme"
+  - role: "Photo"
+    name: "@bergdotjpeg"
 ---
 
 **Can you introduce yourself?**

@@ -3,6 +3,8 @@ number: "012"
 name: "Olave Nduwanje"
 title: "Disillusionment with an African homecoming and finding healing in activism"
 date: 2020-04-05
+cover: /assets/images/interviews/012-olave-nduwanje.jpg
+cover_alt: "Photograph of Olave Nduwanje seated on a stool against a dark blue backdrop, speaking and gesturing with both hands, with yellow frames and the text “The Black Diaspora” and “#012: Olave Nduwanje”."
 credits:
   - role: "Interview"
     name: "Thierno Deme"

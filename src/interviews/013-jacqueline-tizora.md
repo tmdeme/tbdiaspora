@@ -3,6 +3,8 @@ number: "013"
 name: "Jacqueline Tizora"
 title: "Growing up in South Africa, Afropessimism and the dangers of black patriarchy"
 date: 2020-07-28
+cover: /assets/images/interviews/013-jacqueline-tizora.jpg
+cover_alt: "Photograph of Jacqueline Tizora in a leopard-print top and jeans, standing in front of a palm and a tiled roof under a blue sky, with yellow frames and the text “The Black Diaspora” and “#013 Jacqueline Tizora”."
 credits:
   - role: "Interview"
     name: "Thierno Deme"
