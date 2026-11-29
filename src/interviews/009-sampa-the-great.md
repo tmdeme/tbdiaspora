@@ -3,9 +3,13 @@ number: "009"
 name: "Sampa The Great"
 title: "First experiences outside of Africa, a rise in Australia and political blackness"
 date: 2019-07-22
+cover: /assets/images/interviews/009-sampa-the-great.jpg
+cover_alt: "Collage by Olivia Brown: an ethnic and linguistic map of Zambia layered with a street map of San Francisco and other maps in pink, yellow, red and grey, with black-and-white photographs of two men in the lower right corner, one speaking into a microphone and one holding a fan of banknotes."
 credits:
   - role: "Interview"
     name: "Thierno Deme"
+  - role: "Artwork"
+    name: "Olivia Brown"
 ---
 
 **How would you describe yourself?**

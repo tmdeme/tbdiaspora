@@ -17,7 +17,7 @@ module.exports = function (eleventyConfig) {
 
   // Width / height of an image in src/assets, for the contact sheet
   eleventyConfig.addFilter("ratio", (url) => {
-    if (!url) return 0.42;
+    if (!url) return 0.3;
     try {
       const d = sizeOf(path.join("src", decodeURI(url)));
       const turned = [5, 6, 7, 8].includes(d.orientation);
